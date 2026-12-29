@@ -27,3 +27,21 @@ WantedBy=multi-user.target
 ```
 
 after setting up git and venv.
+
+## customizing ability modifiers
+
+Edit [modifiers.json](modifiers.json) and restart the bot to change the table used by
+`/modifier` and its text command alias `mod`. Use integer scores in quotes as keys
+and integer modifiers as values. This example defines three scores.
+
+```json
+{
+    "1": -2,
+    "2": 0,
+    "3": 2
+}
+```
+
+The table applies to the whole bot. Scores can be negative or nonconsecutive. An unlisted
+score gets a message explaining that it has no modifier. If the file is missing, empty or
+invalid, check the startup log. Other commands remain available.
